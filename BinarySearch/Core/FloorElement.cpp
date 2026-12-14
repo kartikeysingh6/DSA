@@ -1,5 +1,5 @@
 //35. Search Insert Position
-//If element is not found return index where it would be
+
 #include<bits/stdc++.h>
 using namespace std;
 

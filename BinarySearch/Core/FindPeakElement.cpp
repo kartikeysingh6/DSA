@@ -7,10 +7,10 @@ using namespace std;
 int findPeakElement(vector<int>& nums) {
     int l=0, r=nums.size()-1;
     while (l<=r) {
-        //If one element remains or left is greater than its neighbor, it's a peak
+        //If one element remains or leftmost is greater than its only neighbor, it's a peak
         if (l==r || nums[l] > nums[l+1]) return l; 
         
-        //If rightmost element is greater than its neighbor, it's a peak
+        //If rightmost element is greater than its only neighbor, it's a peak
         if (nums[r] > nums[r-1]) return r; 
 
         int mid = l+(r-l)/2;
