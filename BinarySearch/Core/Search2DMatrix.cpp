@@ -34,7 +34,7 @@ bool tsrch(vector<vector<int>>&m, int k){
 	return false;
 }
 
-//O(logn+logm) Binary Search
+//O(logn+logm) or O(logmxn) Binary Search
 bool lsrch(vector<vector<int>>& m, int k){
     int row = m.size(), col = m[0].size();
     int l = 0, r = row*col-1;

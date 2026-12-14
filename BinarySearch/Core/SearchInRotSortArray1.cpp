@@ -5,8 +5,7 @@ using namespace std;
 
 //The smallest value index will be our answer
 int NumberOfTimesSortedArrayIsRotated(vector<int> &arr){
-    int n = arr.size();
-    int l=0,r=n-1;
+    int l=0,r=arr.size()-1;
 
     // already sorted i.e rotated 0 times
     if(arr[l] <= arr[r])

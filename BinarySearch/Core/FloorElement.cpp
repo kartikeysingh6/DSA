@@ -4,9 +4,10 @@
 using namespace std;
 
 int searchInsert(vector<int>& nums, int target) {
-        int l=0,r=nums.size()-1;
-        while(l<=r){
-            int mid = l+(r-l)/2;
+        int l=0;
+        int r=nums.size()-1;
+        while(l<r){
+            int mid = l + (r-l)/2;
             if(nums[mid]==target)
                 return mid;
             else if(nums[mid]<target)
@@ -14,7 +15,8 @@ int searchInsert(vector<int>& nums, int target) {
             else
                 r=mid-1;
         }
-        return l;
+        //basically we're now at index where target can be on that index or to right of it
+        return (target>nums[l])?l+1:l;  // l and r are same
     }
 
 int main(){

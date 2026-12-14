@@ -16,7 +16,7 @@ int find(vector<int> &arr,int target){
         else
             r=mid-1;
     }
-    return -1;
+    return -1;  //l=r and arr[l]!=target
 }
 
 int main(){
