@@ -1,6 +1,7 @@
 #include<bits/stdc++.h>
 using namespace std;
 
+//O(log(n)) ie number of digits in n
 int digits(int n){
     int c=0;
     while(n>0){
@@ -8,9 +9,9 @@ int digits(int n){
         n/=10;
     }
     return c;
-    //O(log(n)) ie number of digits in n
 }
 
+//O(log(n)) ie number of digits in n
 int sumOfDigits(int n){
     int sum=0;
     while(n>0){
@@ -18,9 +19,9 @@ int sumOfDigits(int n){
         n/=10;
     }
     return sum;
-    //O(log(n)) ie number of digits in n
 }
 
+//O(log(n)) ie number of digits in n
 string decimal2Base(int x,int n){
     string op="";
     while(n>0){
@@ -29,36 +30,38 @@ string decimal2Base(int x,int n){
     }
     reverse(op.begin(),op.end());
     return op;
-    //O(log(n)) ie number of digits in n
 }
 
+//O(n^0.5)
+bool isPrime(int n){
+    if (n<2)    return false;
 
-int isPrime(int n){
     for(int i=2;i*i<=n;i++){
         if(n%i==0)
-            return 0;
+            return false;
     }
-    return 1;
-    //O(n^0.5)
+    return true;
 }
 
-void Notsieve(int n){
+//O(n^1.5)
+void PrimesTillN(int n){
     for(int i=2;i<=n;i++){
         if(isPrime(i))
             cout<<i<<" ";
     }
-    //O(n^1.5)
 }
 
-void sieve(int n){
-    int primes[n+1];
-    for(int i=0;i<=n;i++)   primes[i]=1;
+//O(nlog(logn))
+void PrimesTillN_Sieve(int n){
+    vector<int> primes(n + 1, 1);
     primes[0]=0;
     primes[1]=0;
+    //Assume all are primes except 0 and 1
+
     for(int i=2;i*i<=n;i++){
-        if(primes[i]==1){
+        if(primes[i]==1){   
             for(int j=2;j*i<=n;j++)
-                primes[j*i]=0;
+                primes[j*i]=0;  //If i # is prime, all its multiples are non-prime
         }
     }
 
@@ -66,10 +69,9 @@ void sieve(int n){
         if(primes[i]==1)
             cout<<i<<" ";
     }
-
-    //O(log(logn))
 }
 
+//O(n^0.5)
 void Factors(int n){
     for(int i=1;i*i<=n;i++){
         if(n%i==0){
@@ -77,10 +79,10 @@ void Factors(int n){
             if(i*i!=n)
                 cout<<n/i<<" ";
         }
-        //O(n^0.5)
     }
 }
 
+//O(n^0.5)
 void PrimeFactors(int n){
     for(int i=2;i*i<=n;i++){
         if(n%i==0){
@@ -97,7 +99,6 @@ void PrimeFactors(int n){
     }
     if(n!=1)
         cout<<n;
-    //O(nlogn)
 }
 
 int gcdo(int divisor,int divident){
@@ -109,9 +110,9 @@ int gcdo(int divisor,int divident){
     return divident;
 }
 
+//O(logb)
 int gcd(int sor,int dent){
     return sor==0? dent:gcd(dent%sor,sor);
-    //O(logb)
 }
 
 int extendedgcd(int a,int b,int* x,int* y){

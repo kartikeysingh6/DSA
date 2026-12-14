@@ -29,3 +29,9 @@ int main(){
     clearithbit(7,0);   //0111
     toggleithbit(10,1); //1010
 }
+
+/*
+__builtin_popcount(x) / __builtin_popcountll(x) — counts set bits (1s) in O(1).
+__builtin_clz(x) / __builtin_clzll(x) — Count Leading Zeros (undefined if x == 0; gives the MSB position via 31 - __builtin_clz(x)).
+__builtin_ctz(x) / __builtin_ctzll(x) — Count Trailing Zeros (gives the 0-indexed position of the lowest set bit).
+*/
