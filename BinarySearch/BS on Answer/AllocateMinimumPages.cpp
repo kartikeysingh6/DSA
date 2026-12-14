@@ -1,4 +1,4 @@
-/*875. Koko Eating Banana
+/*
 Minimize maximum number of pages a student reads
 1. Each student must've 1 book atleast
 2. Students cannot share a book
