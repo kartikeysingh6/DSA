@@ -1,9 +1,14 @@
 #include<bits/stdc++.h>
 using namespace std;
+/*
+BF -> Merge and sort and find median O( (n+m)log(n+m) ) & O(n+m)
+2Pointer -> Merge sort logic, keep counter and pick smallest  O(n+m) & O(1)
+BS -> Find a partition where we gurantee all elem on left < each on right
 
 //One-Line Interview Explanation
 //binary search the smaller array to find a partition such that 
-//left halves contain half the elements and all left values are ≤ right values.”
+//left halves contain half the elements and all left values are ≤ right values.
+*/
 double findMedianSortedArrays(vector<int>& nums1, vector<int>& nums2) {
     // --------------------------------------------------
     // Always binary search on the smaller array
@@ -76,11 +81,12 @@ double findMedianSortedArrays(vector<int>& nums1, vector<int>& nums2) {
             low = i + 1;
         }
     }
-
     // Problem guarantees answer exists
     return 0.0;
 }
 
 int main(){
-
+    vector<int> a{1,3,8};
+    vector<int> b{7,9,11,19};
+    cout<<findMedianSortedArrays(a,b); //1,3,7,8,9,11,19
 }
