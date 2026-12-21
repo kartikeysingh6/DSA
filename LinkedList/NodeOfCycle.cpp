@@ -16,7 +16,20 @@ Node* detectCycle_Hash(Node* head){
     return nullptr;
 }
 
-//2(l+y) = l+y+x+y 
+//We can also detect the cycle causing node 
+/*
+   x          y
+ -------*------------
+        |           |
+        |           |
+        --------*----      
+        z
+
+    slow travelled = x+y
+    fast travelled = x+y+z+y
+    also distance covered by fast = twice of slow => x+2y+z = 2x+2y => z=x
+    put one pointer at head one at intersection and travel 1 step each they will meet at cycle causing node
+*/
 Node* detectCycle_SF(Node* head){
     Node* slow=head;
     Node* fast=head;

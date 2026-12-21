@@ -1,3 +1,16 @@
+/*
+Maximize minimum distance between any two cows
+1. Each stall can hold at most 1 cow
+2. All k cows must be placed
+3. Sort stall positions first to measure consecutive distances
+eg: stalls = 1 2 8 4 9 -> sorted: 1 2 4 8 9, k=3
+-> place at 1, 2, 4 -> distances: (1, 2) min = 1
+-> place at 1, 2, 8 -> distances: (1, 6) min = 1
+-> place at 1, 4, 8 -> distances: (3, 4) min = 3
+-> place at 1, 4, 9 -> distances: (3, 5) min = 3
+answer = 3
+*/
+
 #include <bits/stdc++.h>
 using namespace std;
 

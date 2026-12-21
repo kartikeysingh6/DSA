@@ -16,7 +16,7 @@ Node* removeNthFromEnd(Node* head, int n) {
         Node* behind=dummy;
         Node* ahead=dummy;
         
-        for(int i=0;i<=n;i++){  //ahead is ahead by n steps
+        for(int i=0;i<=n;i++){  //ahead is ahead by n+1 steps intentioanlly 
             ahead=ahead->next;
         }
         while(ahead!=nullptr){  //both move together, when ahead==NULL, behind is 1 behind toDelete
