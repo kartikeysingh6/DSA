@@ -9,9 +9,9 @@ struct Node {
     Node(int x) : val(x), next(NULL) {}
 };
 
-//O(n*K) & O(a) -> Just put last node at start k times
+//O(n*K) & O(1) -> Just put last node at start k times
 Node* rotateRight_BF(Node* head, int k) {
-    // If list is empty or has only one node or no rotation needed
+    // If list is empty or has only one node or no rotation needed then no changes needed
     if (!head || !head->next || k == 0) 
         return head;
 
@@ -39,7 +39,7 @@ Node* rotateRight_BF(Node* head, int k) {
 
 //Logic is to make (len-k)%len th element point to next and ahead of it is new head
 Node* rotateRight(Node* head, int k) {
-    // If list is empty or has only one node, or no rotation is needed
+    // If list is empty or has only one node or no rotation needed then no changes needed
     if (!head || !head->next || k == 0)
         return head;
 

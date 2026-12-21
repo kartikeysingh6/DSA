@@ -3,9 +3,19 @@
 #include<bits/stdc++.h>
 using namespace std;
 
-class Node{ public: int x; Node* next; Node(int _x){x=_x;next=NULL;}};
+class Node{ 
+    public: 
+    int x; 
+    Node* next;
+
+    Node(int x){
+        this->x=x;
+        this->next=0L;  //NULL is same as 0, hence better to use nullptr
+    }
+
+};
 Node* head1=NULL;
-Node* head2=NULL;
+Node* head2=nullptr;
 
 //Brute Force approach would be to fking put in array 
 //do everything on array and make LL form array
