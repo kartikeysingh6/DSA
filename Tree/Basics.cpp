@@ -1,13 +1,16 @@
-//A unidirectional resursive DA
+// Tree is a hierarchical, acyclic, recursive Data Structure (edges are typically treated as top-down / unidirectional from parent to child, 
+// though trees in graphs are undirected connected acyclic graphs).
 
-//Depth of a node = lenght of path from root to node. Depth of Tree = depth of deepest node
-//Height of node = length of longest path from node to leaf. Height of Tree = Height of root node
+// Depth of a node = number of edges on the path from root to node. Depth of Tree = depth of deepest node.
+// Height of a node = number of edges on the longest path from node to a leaf. Height of Tree = height of root node.
+// (Note: some textbooks/LeetCode problems count NODES instead of EDGES—just stay consistent within a problem.)
 
-//20 FPS (2or0) children in a BT (Full/Proper/Strict)
-//Complete BT(some say ACBT) = all levels except last are filled and they're as left as possible
-//Perfect BT(some say CBT) = all nodes have 2 children, height = logn
-//Balanced BT = height diff between L and R subtree <=1
-//Sparse or Degenrate BT = A linked List, height = n
+// Full / Proper / Strict BT = every node has either 2 or 0 children (mnemonic: 20 FPS).
+// Complete BT (some say Almost Complete BT / ACBT) = all levels except possibly the last are completely filled, and all nodes in the last level are as far left as possible.
+// Perfect BT (some say strict/ideal CBT) = all INTERNAL nodes have 2 children AND all leaf nodes are at the same level. Height ≈ log₂(n + 1) - 1 (or log₂(n + 1) if counting nodes).
+// Balanced BT (Height-balanced) = for EVERY node in the tree, |height(L) - height(R)| <= 1.
+// Degenerate / Pathological (or Skewed) BT = every parent has at most 1 child (behaves like a Linked List). Height = n - 1 (edges) or n (nodes).
+
 #include<bits/stdc++.h>
 using namespace std;
 
