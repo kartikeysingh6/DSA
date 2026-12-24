@@ -1,149 +1,146 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-// Structure for a binary tree node
-struct Node {
+// Structure for a binary tree TreeNode
+struct TreeNode {
     int val;
-    Node* left;
-    Node* right;
-    
-    Node(int val) {
+    TreeNode* left;
+    TreeNode* right;
+
+    TreeNode(int val) {
         val = val;
         left = right = NULL;
     }
 };
-    
-//BF approcah O(n) & O(n)
+
+// BF approcah O(n) & O(n)
 // Function to return level order traversal
-    vector<vector<int>> levelOrder(Node* root) {
-        // Initialize the final 2D vector
-        vector<vector<int>> ans;
+vector<vector<int>> levelOrder(TreeNode* root) {
+    // Initialize the final 2D vector
+    vector<vector<int>> ans;
 
-        // If the tree is empty, return empty vector
-        if (!root) return ans;
+    // If the tree is empty, return empty vector
+    if (!root) return ans;
 
-        // Create a queue to hold tree nodes
-        queue<Node*> q;
+    // Create a queue to hold tree TreeNodes
+    queue<TreeNode*> q;
 
-        // Start with the root node
-        q.push(root);
+    // Start with the root TreeNode
+    q.push(root);
 
-        // Loop until queue is empty
-        while (!q.empty()) {
-            // Get the number of nodes at the current level
-            int size = q.size();
+    // Loop until queue is empty
+    while (!q.empty()) {
+        // Get the number of TreeNodes at the current level
+        int size = q.size();
 
-            // Vector to store current level nodes
-            vector<int> level;
+        // Vector to store current level TreeNodes
+        vector<int> level;
 
-            // Process all nodes at the current level
-            for (int i = 0; i < size; i++) {
-                // Get the front node from the queue
-                Node* node = q.front();
-                q.pop();
+        // Process all TreeNodes at the current level
+        for (int i = 0; i < size; i++) {
+            // Get the front TreeNode from the queue
+            TreeNode* TreeNode = q.front();
+            q.pop();
 
-                // Add its val to the level vector
-                level.push_back(node->val);
+            // Add its val to the level vector
+            level.push_back(TreeNode->val);
 
-                // Enqueue left child if exists
-                if (node->left) q.push(node->left);
+            // Enqueue left child if exists
+            if (TreeNode->left) q.push(TreeNode->left);
 
-                // Enqueue right child if exists
-                if (node->right) q.push(node->right);
-            }
-
-            // Add current level to the answer
-            ans.push_back(level);
+            // Enqueue right child if exists
+            if (TreeNode->right) q.push(TreeNode->right);
         }
 
-        return ans;
+        // Add current level to the answer
+        ans.push_back(level);
     }
 
-    // Function to return the left view
-    vector<int> leftView(Node* root) {
-        // Get the level order traversal
-        vector<vector<int>> levels = levelOrder(root);
+    return ans;
+}
 
-        // Vector to store left view
-        vector<int> left;
+// Function to return the left view
+vector<int> leftView(TreeNode* root) {
+    // Get the level order traversal
+    vector<vector<int>> levels = levelOrder(root);
 
-        // Pick first element of each level
-        for (auto& level : levels) {
-            left.push_back(level[0]);
-        }
+    // Vector to store left view
+    vector<int> left;
 
-        return left;
+    // Pick first element of each level
+    for (auto& level : levels) {
+        left.push_back(level[0]);
     }
 
-    // Function to return the right view
-    vector<int> rightView(Node* root) {
-        // Get the level order traversal
-        vector<vector<int>> levels = levelOrder(root);
+    return left;
+}
 
-        // Vector to store right view
-        vector<int> right;
+// Function to return the right view
+vector<int> rightView(TreeNode* root) {
+    // Get the level order traversal
+    vector<vector<int>> levels = levelOrder(root);
 
-        // Pick last element of each level
-        for (auto& level : levels) {
-            right.push_back(level.back());
-        }
+    // Vector to store right view
+    vector<int> right;
 
-        return right;
+    // Pick last element of each level
+    for (auto& level : levels) {
+        right.push_back(level.back());
     }
 
+    return right;
+}
 
+// Optimal approcah O(n) & O(h)
+void leftDFS(TreeNode* TreeNode, int level, vector<int>& res) {
+    // Base case: null TreeNode
+    if (!TreeNode) return;
 
+    // If this is the first TreeNode at the current level
+    if (res.size() == level)
+        res.push_back(TreeNode->val);
 
-//Optimal approcah O(n) & O(h)
-void leftDFS(Node* node, int level, vector<int>& res) {
-        // Base case: null node
-        if (!node) return;
+    // Explore left subtree first
+    leftDFS(TreeNode->left, level + 1, res);
 
-        // If this is the first node at the current level
-        if (res.size() == level)
-            res.push_back(node->val);
+    // Then explore right subtree
+    leftDFS(TreeNode->right, level + 1, res);
+}
 
-        // Explore left subtree first
-        leftDFS(node->left, level + 1, res);
+// Recursive function to get right view
+void rightDFS(TreeNode* TreeNode, int level, vector<int>& res) {
+    if (!TreeNode) return;
 
-        // Then explore right subtree
-        leftDFS(node->right, level + 1, res);
-    }
+    if (res.size() == level)
+        res.push_back(TreeNode->val);
 
-    // Recursive function to get right view
-    void rightDFS(Node* node, int level, vector<int>& res) {
-        if (!node) return;
+    // Explore right subtree first
+    rightDFS(TreeNode->right, level + 1, res);
 
-        if (res.size() == level)
-            res.push_back(node->val);
+    // Then explore left subtree
+    rightDFS(TreeNode->left, level + 1, res);
+}
 
-        // Explore right subtree first
-        rightDFS(node->right, level + 1, res);
+vector<int> leftView(TreeNode* root) {
+    vector<int> res;
+    leftDFS(root, 0, res);
+    return res;
+}
 
-        // Then explore left subtree
-        rightDFS(node->left, level + 1, res);
-    }
-
-    vector<int> leftView(Node* root) {
-        vector<int> res;
-        leftDFS(root, 0, res);
-        return res;
-    }
-
-    vector<int> rightView(Node* root) {
-        vector<int> res;
-        rightDFS(root, 0, res);
-        return res;
-    }
+vector<int> rightView(TreeNode* root) {
+    vector<int> res;
+    rightDFS(root, 0, res);
+    return res;
+}
 
 // Driver code
 int main() {
     // Manually create the binary tree
-    Node* root = new Node(1);
-    root->left = new Node(2);
-    root->right = new Node(3);
-    root->left->left = new Node(4);
-    root->right->right = new Node(5);
+    TreeNode* root = new TreeNode(1);
+    root->left = new TreeNode(2);
+    root->right = new TreeNode(3);
+    root->left->left = new TreeNode(4);
+    root->right->right = new TreeNode(5);
 
     // Get level order traversal
     vector<vector<int>> BFS = levelOrder(root);
