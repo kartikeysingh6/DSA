@@ -1,46 +1,47 @@
-//81. Search in Rotated Sorted Array
+// 81. Search in Rotated Sorted Array
 
-#include<bits/stdc++.h>
+#include <bits/stdc++.h>
 using namespace std;
 
-bool search(vector<int>& nums, int target) {
-        int left = 0;
-        int right = nums.size() - 1;
+bool search(vector<int> &nums, int target) {
+  int left = 0;
+  int right = nums.size() - 1;
 
-        while (left <= right) {
-            int mid = left + (right - left) / 2;
+  while (left <= right) {
+    int mid = left + (right - left) / 2;
 
-            if (nums[mid] == target) {
-                return true;
-            }
+    if (nums[mid] == target) {
+      return true;
+    }
 
-            // Ambiguous case: duplicates at both ends prevent identifying the sorted half
-            if (nums[left] == nums[mid] && nums[mid] == nums[right]) {
-                left++;
-                right--;
-            }
-            // Left half is sorted
-            else if (nums[left] <= nums[mid]) {
-                if (nums[left] <= target && target < nums[mid]) {
-                    right = mid - 1;
-                } else {
-                    left = mid + 1;
-                }
-            }
-            // Right half is sorted
-            else {
-                if (nums[mid] < target && target <= nums[right]) {
-                    left = mid + 1;
-                } else {
-                    right = mid - 1;
-                }
-            }
-        }
+    // Ambiguous case: duplicates at both ends prevent identifying the sorted
+    // half
+    if (nums[left] == nums[mid] && nums[mid] == nums[right]) {
+      left++;
+      right--;
+    }
+    // Left half is sorted
+    else if (nums[left] <= nums[mid]) {
+      if (nums[left] <= target && target < nums[mid]) {
+        right = mid - 1;
+      } else {
+        left = mid + 1;
+      }
+    }
+    // Right half is sorted
+    else {
+      if (nums[mid] < target && target <= nums[right]) {
+        left = mid + 1;
+      } else {
+        right = mid - 1;
+      }
+    }
+  }
 
-        return false;
+  return false;
 }
 
-int main(){
-    vector<int> arr={1,1,1,1,2,3,1,1,1};
-    cout<<search(arr,2);
+int main() {
+  vector<int> arr = {1, 1, 1, 1, 2, 3, 1, 1, 1};
+  cout << search(arr, 2);
 }
